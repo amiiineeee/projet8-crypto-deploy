@@ -1,6 +1,6 @@
 # Projet 8 — Chiffrement d'Images RGB par Cartes Chaotiques (Déploiement Streamlit)
 
-Application web interactive déployant l'algorithme complet du notebook **`Projet8 (10).ipynb`** :
+Application web interactive déployant l'algorithme complet du notebook **`Projet8_corrige.ipynb`** :
 
 - **Trois cartes chaotiques** : Logistic Map, Skew Tent Map ($q = 0.49$) et PWLCM.
 - **Permutations bijectives** (`P1`, `P2`) et **matrices S-Box dynamiques** (`SB1`, `SB2`, $256 \times 256$).
@@ -10,11 +10,25 @@ Application web interactive déployant l'algorithme complet du notebook **`Proje
 
 ---
 
+## Vérification locale
+
+Le fichier `verification.txt` consigne les 11 tests fonctionnels exécutés sur 13 tests présents. Pour reproduire cette sélection depuis la racine du dossier après installation, exécuter la commande suivante.
+
+```bash
+python -m unittest discover -s tests -k Entrees -k bounds -k validation -k bijectivity -k roundtrip -k ignores -v
+```
+
+Le contrôle croisé avec le notebook a donné des résultats identiques pour les trois mires et pour un tableau de 2 × 43 pixels. Le lancement de Streamlit, la construction Docker et la publication distante restent à vérifier.
+
+Une image doit contenir entre 86 et 1 048 576 pixels, au moins deux lignes et deux colonnes. Limites choisies pour la démonstration en ligne : 10 Mo par fichier, cinq fichiers par lot et 4 Kio par clé JSON. Utiliser des images non sensibles. Conserver le fichier JSON séparément du PNG chiffré. Le JSON contient les six paramètres en clair.
+
+Pour une démonstration, choisir une mire, télécharger la clé JSON et le PNG chiffré, puis ouvrir une nouvelle session. Importer la clé dans la barre latérale et charger le PNG dans l’onglet de déchiffrement indépendant.
+
 ## Structure du projet
 
 ```text
 projet8-crypto-deploy/
-├── app.py                   # Interface web Streamlit (5 onglets)
+├── app.py                   # Interface web Streamlit (6 onglets)
 ├── requirements.txt         # Dépendances Python
 ├── Dockerfile               # Image Docker prête pour le cloud
 ├── .dockerignore
@@ -48,13 +62,13 @@ python -m venv .venv
 # source .venv/bin/activate
 
 # 2. Installer les dépendances
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
 # 3. Lancer les tests unitaires
 python -m unittest discover -s tests -v
 
 # 4. Démarrer l'application Streamlit
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 L'application sera accessible sur `http://localhost:8501`.

@@ -1,7 +1,7 @@
 [server]
 headless = true
-maxUploadSize = 50
-enableCORS = false
+maxUploadSize = 10
+enableCORS = true
 enableXsrfProtection = true
 
 [theme]

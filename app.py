@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from src.imports import lire_cle
 import math
 import secrets
 from typing import Any
@@ -53,11 +54,26 @@ def init_session_state() -> None:
         st.session_state.key_params = DEFAULT_KEY.to_dict()
 
 
+def importer_cle():
+    fichier = st.session_state.key_json_upload
+    if fichier is None:
+        return
+    try:
+        params = lire_cle(fichier.getvalue()).to_dict()
+    except (ValueError, OverflowError, RecursionError) as err:
+        st.session_state.message_import = f"Import refusé. {err}"
+        return
+    st.session_state.key_params = params
+    for k, v in params.items():
+        st.session_state[f"input_{k}"] = repr(v)
+    st.session_state.message_import = "Les six paramètres ont été importés."
+
+
 def parse_float_input(label: str, key_name: str, value: float, help_text: str) -> float:
     """Champ texte haute précision pour préserver les 14+ décimales float64."""
     raw = st.sidebar.text_input(
         label,
-        value=repr(value),
+        value=repr(value) if f"input_{key_name}" not in st.session_state else None,
         key=f"input_{key_name}",
         help=help_text,
     )
@@ -65,7 +81,7 @@ def parse_float_input(label: str, key_name: str, value: float, help_text: str) -
         return float(raw.strip())
     except ValueError:
         st.sidebar.error(f"Valeur invalide pour {key_name}.")
-        return value
+        st.stop()
 
 
 def render_sidebar() -> tuple[np.ndarray, str, ChaosKey]:
@@ -87,7 +103,11 @@ def render_sidebar() -> tuple[np.ndarray, str, ChaosKey]:
             type=["png", "jpg", "jpeg", "bmp", "tif", "tiff"],
         )
         if uploaded is not None:
-            image_rgb = load_image_rgb(uploaded.getvalue())
+            try:
+                image_rgb = load_image_rgb(uploaded.getvalue())
+            except ValueError as err:
+                st.sidebar.error(str(err))
+                st.stop()
             image_name = uploaded.name
         else:
             st.sidebar.info("Aucune image importée : utilisation de la mire de démonstration.")
@@ -142,25 +162,16 @@ def render_sidebar() -> tuple[np.ndarray, str, ChaosKey]:
             mime="application/json",
             use_container_width=True,
         )
-        key_file = st.file_uploader("Charger un fichier clé .json", type=["json"], key="key_json_upload")
-        if key_file is not None:
-            try:
-                loaded = json.loads(key_file.getvalue().decode("utf-8"))
-                imported_key = ChaosKey(**{k: float(loaded[k]) for k in DEFAULT_KEY.to_dict()})
-                validate_key(imported_key)
-                st.session_state.key_params = imported_key.to_dict()
-                for k, v in st.session_state.key_params.items():
-                    st.session_state[f"input_{k}"] = repr(v)
-                st.success("Clé importée.")
-            except Exception as exc:
-                st.error(f"Fichier clé invalide : {exc}")
+        st.file_uploader("Charger une clé JSON", type=["json"], key="key_json_upload",
+                         on_change=importer_cle)
+    if "message_import" in st.session_state:
+        st.sidebar.info(st.session_state.pop("message_import"))
 
     return image_rgb, image_name, key
 
 
-@st.cache_data(show_spinner=False)
 def run_pipeline(image_bytes: bytes, shape: tuple[int, int, int], key_dict: dict[str, float]) -> dict[str, Any]:
-    """Exécute la génération chaotique, le chiffrement et le déchiffrement avec mise en cache."""
+    """Exécute la génération chaotique, le chiffrement et le déchiffrement."""
     image_rgb = np.frombuffer(image_bytes, dtype=np.uint8).reshape(shape).copy()
     key = ChaosKey(**key_dict)
     elements = generer_elements(shape[0], shape[1], key)
@@ -246,7 +257,7 @@ def render_tab_decrypt(key: ChaosKey, pipeline: dict[str, Any]) -> None:
         up_cipher = st.file_uploader("Image chiffrée (.png)", type=["png"], key="independent_dec_upload")
         if up_cipher is not None:
             try:
-                cipher_arr = load_image_rgb(up_cipher.getvalue())
+                cipher_arr = load_image_rgb(up_cipher.getvalue(), cipher=True)
                 dec_ind, _ = dechiffrer_image(cipher_arr, key=key)
             except ValueError as err:
                 st.error(f"Impossible de déchiffrer l'image : {err}")
@@ -482,8 +493,14 @@ def render_tab_batch_and_limits(key: ChaosKey) -> None:
 
     items: list[tuple[str, np.ndarray]] = []
     if uploaded_many:
+        if len(uploaded_many) > 5:
+            st.warning("Sélectionnez au maximum cinq images.")
+            return
         for f in uploaded_many:
-            items.append((f.name, load_image_rgb(f.getvalue())))
+            try:
+                items.append((f.name, load_image_rgb(f.getvalue())))
+            except ValueError as err:
+                st.warning(f"{f.name} — {err}")
     elif use_builtin:
         items = [(name, generate_sample_image(name)) for name in SAMPLE_NAMES]
 
@@ -561,6 +578,7 @@ def main() -> None:
         "permutations bijectives, S-Box dynamiques, diffusion chaînée avec IV et évaluation statistique."
     )
 
+    st.info("Démonstration pédagogique. Utilisez des images non sensibles. Le fichier JSON contient les paramètres en clair.")
     image_rgb, image_name, key = render_sidebar()
 
     try:

@@ -1,0 +1,16 @@
+test_chaotic_maps_bounds (test_crypto.TestProjet8Crypto.test_chaotic_maps_bounds) ... ok
+test_encrypt_decrypt_exact_roundtrip (test_crypto.TestProjet8Crypto.test_encrypt_decrypt_exact_roundtrip) ... ok
+test_iv_ignores_first_pixel (test_crypto.TestProjet8Crypto.test_iv_ignores_first_pixel) ... ok
+test_key_validation (test_crypto.TestProjet8Crypto.test_key_validation) ... ok
+test_png_lossless_roundtrip (test_crypto.TestProjet8Crypto.test_png_lossless_roundtrip) ... ok
+test_sbox_bijectivity (test_crypto.TestProjet8Crypto.test_sbox_bijectivity) ... ok
+test_image_invalide (test_entrees.Entrees.test_image_invalide) ... ok
+test_json (test_entrees.Entrees.test_json) ... ok
+test_rejet_json (test_entrees.Entrees.test_rejet_json) ... ok
+test_relecture (test_entrees.Entrees.test_relecture) ... ok
+test_type (test_entrees.Entrees.test_type) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.364s
+
+OK

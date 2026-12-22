@@ -40,7 +40,7 @@ def calculer_iv(vecteur: np.ndarray) -> int:
     pixels = vecteur.reshape(-1, 3)
     xor_rgb = pixels[:, 0] ^ pixels[:, 1] ^ pixels[:, 2]
     somme_iv = np.sum(xor_rgb[1:], dtype=np.uint64)
-    return int(somme_iv % 256)
+    return int(somme_iv) % 256
 
 
 def chiffrer_vecteur(x_original: np.ndarray, elements: ChaosElements) -> tuple[np.ndarray, int, np.ndarray, np.ndarray]:
@@ -121,6 +121,8 @@ def chiffrer_image(
     elements: ChaosElements | None = None,
 ) -> tuple[EncryptionResult, ChaosElements]:
     """Chiffre une image RGB (N, M, 3) uint8 et retourne le résultat + les éléments."""
+    if image_rgb.dtype != np.uint8:
+        raise ValueError("Un tableau uint8 est requis pour préserver les octets.")
     if image_rgb.ndim != 3 or image_rgb.shape[2] != 3:
         raise ValueError("L'image doit être au format RGB (N, M, 3).")
 
@@ -152,6 +154,8 @@ def dechiffrer_image(
     elements: ChaosElements | None = None,
 ) -> tuple[DecryptionResult, ChaosElements]:
     """Déchiffre une image RGB chiffrée (N, M, 3) uint8."""
+    if encrypted_rgb.dtype != np.uint8:
+        raise ValueError("Un tableau uint8 est requis pour préserver les octets.")
     if encrypted_rgb.ndim != 3 or encrypted_rgb.shape[2] != 3:
         raise ValueError("L'image chiffrée doit être au format RGB (N, M, 3).")
 

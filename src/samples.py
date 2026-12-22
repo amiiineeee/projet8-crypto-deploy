@@ -9,14 +9,23 @@ import numpy as np
 from PIL import Image
 
 
-def load_image_rgb(source: BinaryIO | bytes) -> np.ndarray:
+def load_image_rgb(source: BinaryIO | bytes, *, cipher=False) -> np.ndarray:
     """Charge une image depuis un flux binaire et la convertit en tableau RGB uint8."""
     if isinstance(source, bytes):
         stream = io.BytesIO(source)
     else:
         stream = source
-    img = Image.open(stream).convert("RGB")
-    return np.array(img, dtype=np.uint8)
+    try:
+        with Image.open(stream, formats=["PNG", "BMP", "JPEG", "TIFF"]) as img:
+            if not 86 <= img.width * img.height <= 1_048_576 or min(img.size) < 2:
+                raise ValueError("Image attendue de 86 à 1 048 576 pixels, avec au moins deux lignes et deux colonnes.")
+            if getattr(img, "n_frames", 1) != 1:
+                raise ValueError("Une seule image par fichier est acceptée.")
+            if cipher and (img.format != "PNG" or img.mode != "RGB"):
+                raise ValueError("Utilisez le PNG RGB exporté par cette application.")
+            return np.array(img.convert("RGB"), dtype=np.uint8)
+    except (OSError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise ValueError("Image illisible, endommagée ou trop grande.") from exc
 
 
 def image_to_png_bytes(image_rgb: np.ndarray) -> bytes:
