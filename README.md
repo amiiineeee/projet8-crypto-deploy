@@ -1,4 +1,14 @@
-# Projet 8 — Chiffrement d'Images RGB par Cartes Chaotiques (Déploiement Streamlit)
+# PixelLab — Projet 8
+
+L’interface regroupe les paramètres par carte et affiche les résultats de l’onglet sélectionné. Cette version a été testée sous Python 3.12 avec Streamlit 1.69. Les téléchargements PNG des onglets Chiffrer et Déchiffrer ont été vérifiés avec la mire chromatique.
+
+Dans CMD, à la racine du projet, exécuter les deux commandes suivantes.
+
+```cmd
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
 
 Application web interactive déployant l'algorithme complet du notebook **`Projet8_corrige.ipynb`** :
 
@@ -18,7 +28,7 @@ Le fichier `verification.txt` consigne les 11 tests fonctionnels exécutés sur 
 python -m unittest discover -s tests -k Entrees -k bounds -k validation -k bijectivity -k roundtrip -k ignores -v
 ```
 
-Le contrôle croisé avec le notebook a donné des résultats identiques pour les trois mires et pour un tableau de 2 × 43 pixels. Le lancement de Streamlit, la construction Docker et la publication distante restent à vérifier.
+Le contrôle croisé avec le notebook a donné des résultats identiques pour les trois mires et pour un tableau de 2 × 43 pixels. La construction Docker et la publication distante restent à vérifier.
 
 Une image doit contenir entre 86 et 1 048 576 pixels, au moins deux lignes et deux colonnes. Limites choisies pour la démonstration en ligne : 10 Mo par fichier, cinq fichiers par lot et 4 Kio par clé JSON. Utiliser des images non sensibles. Conserver le fichier JSON séparément du PNG chiffré. Le JSON contient les six paramètres en clair.
 
@@ -50,7 +60,7 @@ projet8-crypto-deploy/
 ## 1. Exécution en local (Windows / Linux / macOS)
 
 ### Prérequis
-- **Python 3.10+** (sur Windows, installer depuis [python.org](https://www.python.org/downloads/) ou via `winget install Python.Python.3.11`).
+- **Python 3.11+** (sur Windows, installer depuis [python.org](https://www.python.org/downloads/) ou via `winget install Python.Python.3.11`).
 
 ### Lancement
 ```bash
