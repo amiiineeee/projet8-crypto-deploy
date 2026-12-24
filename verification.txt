@@ -4,13 +4,38 @@ test_iv_ignores_first_pixel (test_crypto.TestProjet8Crypto.test_iv_ignores_first
 test_key_validation (test_crypto.TestProjet8Crypto.test_key_validation) ... ok
 test_png_lossless_roundtrip (test_crypto.TestProjet8Crypto.test_png_lossless_roundtrip) ... ok
 test_sbox_bijectivity (test_crypto.TestProjet8Crypto.test_sbox_bijectivity) ... ok
+test_statistical_metrics (test_crypto.TestProjet8Crypto.test_statistical_metrics) ... ok
+test_wrong_key_fails_decryption (test_crypto.TestProjet8Crypto.test_wrong_key_fails_decryption) ... ok
 test_image_invalide (test_entrees.Entrees.test_image_invalide) ... ok
 test_json (test_entrees.Entrees.test_json) ... ok
 test_rejet_json (test_entrees.Entrees.test_rejet_json) ... ok
 test_relecture (test_entrees.Entrees.test_relecture) ... ok
 test_type (test_entrees.Entrees.test_type) ... ok
+test_formules_directes (test_metriques.Metriques.test_formules_directes) ... ok
+test_accueil (test_pages.Pages.test_accueil) ... ok
+test_aller_retour_de_chaque_methode (test_pages.Pages.test_aller_retour_de_chaque_methode) ... ok
+test_cle_invalide_affiche_une_erreur (test_pages.Pages.test_cle_invalide_affiche_une_erreur) ... ok
+test_espace_image (test_pages.Pages.test_espace_image) ... ok
+test_rsa_oaep_garde_les_cles (test_pages.Pages.test_rsa_oaep_garde_les_cles) ... ok
+test_affine (test_texte.ExemplesConnus.test_affine) ... ok
+test_arithmetique (test_texte.ExemplesConnus.test_arithmetique) ... ok
+test_cesar (test_texte.ExemplesConnus.test_cesar) ... ok
+test_feistel_identique_au_notebook (test_texte.ExemplesConnus.test_feistel_identique_au_notebook) ... ok
+test_hill (test_texte.ExemplesConnus.test_hill) ... ok
+test_rsa (test_texte.ExemplesConnus.test_rsa) ... ok
+test_vigenere (test_texte.ExemplesConnus.test_vigenere) ... ok
+test_cles_et_textes_invalides (test_texte.Refus.test_cles_et_textes_invalides) ... ok
+test_mauvaise_cle_aes (test_texte.Refus.test_mauvaise_cle_aes) ... ok
+test_classiques (test_texte.Reversibilite.test_classiques) ... ok
+test_modernes (test_texte.Reversibilite.test_modernes) ... ok
+test_aes_fips_197 (test_texte.VecteursDeReference.test_aes_fips_197) ... ok
+test_cbc_commence_par_iv (test_texte.VecteursDeReference.test_cbc_commence_par_iv) ... ok
+test_des (test_texte.VecteursDeReference.test_des) ... ok
+test_formats (test_toute_image.TouteImage.test_formats) ... ok
+test_gris_16_bits (test_toute_image.TouteImage.test_gris_16_bits) ... ok
+test_identique_au_notebook (test_toute_image.TouteImage.test_identique_au_notebook) ... ok
+test_image_trop_grande_reduite (test_toute_image.TouteImage.test_image_trop_grande_reduite) ... ok
+test_rotation_telephone (test_toute_image.TouteImage.test_rotation_telephone) ... ok
+test_tailles (test_toute_image.TouteImage.test_tailles) ... ok
 
-----------------------------------------------------------------------
-Ran 11 tests in 0.364s
-
-OK
+39 tests, Python 3.11, Streamlit 1.69
